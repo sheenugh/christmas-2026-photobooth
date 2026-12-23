@@ -1,0 +1,28 @@
+CHRISTMAS 2026 — Family Gallery and QR download
+
+1. Extract this ZIP somewhere outside the repository.
+2. Copy the four gallery files and the netlify folder to your repository root,
+   beside index.html, script.js, style.css, frames.js and assets.
+3. Open index.html. Add this immediately AFTER the frames.js script tag,
+   before </body>:
+   <script src="gallery.js"></script>
+4. Save all. Do not commit any .env or password file.
+5. In VS Code, stage, commit and push the new files and changed index.html.
+   Netlify will redeploy from main.
+6. Test on Netlify, NOT localhost (PHP does not run Netlify Functions).
+   On Netlify, use the live version with its four configured environment variables.
+7. Take a test photo, then use "Save to gallery & get QR".
+   The password is either FAMILY_CODE or ADMIN_CODE. Cancel to keep it local.
+8. A QR opens that single photo for 24 hours. Anyone with the QR can see it.
+   Family gallery access is password-protected. Refresh renews gallery links.
+9. Check gallery with family password, then organizer password; delete only
+   a test photo. Public site access is needed for family members to visit the
+   gallery page, but do not make the site public until access tests pass.
+
+Keep the bucket christmas-photos PRIVATE. No public policies are needed.
+No npm install, SQL, video or sound effects are required.
+The server function uses native fetch with Supabase Storage REST and a bundled
+QR encoder. It uses the server-side secret, not a browser API key.
+The per-IP API limit is 30 calls/minute. JPEG uploads are capped at 3 MiB.
+Passwords must be distinct and 12+ characters.
+Live cloud storage and tablet camera need to be verified by you after deployment.
