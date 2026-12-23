@@ -1,28 +1,19 @@
-CHRISTMAS 2026 — Family Gallery and QR download
+CHRISTMAS 2026 — Password-free gallery update
 
-1. Extract this ZIP somewhere outside the repository.
-2. Copy the four gallery files and the netlify folder to your repository root,
-   beside index.html, script.js, style.css, frames.js and assets.
-3. Open index.html. Add this immediately AFTER the frames.js script tag,
-   before </body>:
-   <script src="gallery.js"></script>
-4. Save all. Do not commit any .env or password file.
-5. In VS Code, stage, commit and push the new files and changed index.html.
-   Netlify will redeploy from main.
-6. Test on Netlify, NOT localhost (PHP does not run Netlify Functions).
-   On Netlify, use the live version with its four configured environment variables.
-7. Take a test photo, then use "Save to gallery & get QR".
-   The password is either FAMILY_CODE or ADMIN_CODE. Cancel to keep it local.
-8. A QR opens that single photo for 24 hours. Anyone with the QR can see it.
-   Family gallery access is password-protected. Refresh renews gallery links.
-9. Check gallery with family password, then organizer password; delete only
-   a test photo. Public site access is needed for family members to visit the
-   gallery page, but do not make the site public until access tests pass.
-
-Keep the bucket christmas-photos PRIVATE. No public policies are needed.
-No npm install, SQL, video or sound effects are required.
-The server function uses native fetch with Supabase Storage REST and a bundled
-QR encoder. It uses the server-side secret, not a browser API key.
-The per-IP API limit is 30 calls/minute. JPEG uploads are capped at 3 MiB.
-Passwords must be distinct and 12+ characters.
-Live cloud storage and tablet camera need to be verified by you after deployment.
+1. Extract this ZIP outside the repository. Copy all included files and
+   netlify folder into your EXISTING repository root, replacing matching files.
+2. Keep index.html unchanged (gallery.js already loaded after frames.js).
+3. Commit and push. Wait for Netlify redeployment; refresh the live website.
+4. Only SUPABASE_URL and SUPABASE_SECRET_KEY are required. FAMILY_CODE and
+   ADMIN_CODE are no longer read and can be left in Netlify or removed.
+5. Capture a test photo and click Save to gallery & get QR. No password.
+6. Scan the QR (24-hour link), and open Family photo gallery to test listing.
+7. For deletion use Supabase Dashboard > Storage > christmas-photos.
+   Website visitors cannot delete photos.
+IMPORTANT: Once the website is made public, ANY person who can visit the site
+can view, download or upload photos. The private Supabase bucket is accessed
+through the public server function; noindex is NOT an access control.
+Only save photos that people are comfortable sharing this way. Keep the site
+private or disable publishing when the family event is over if privacy matters.
+The API limits requests per IP. A soft cap of 250 photos and 3 MiB each reduces
+the risk of exhausting storage, but does not eliminate abuse or bandwidth use.

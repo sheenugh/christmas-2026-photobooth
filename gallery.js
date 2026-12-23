@@ -9,6 +9,7 @@
   section.innerHTML='<button type="button" class="xmas-btn" id="xmas-save" disabled>Save to gallery &amp; get QR</button><a class="xmas-btn xmas-outline" href="gallery.html" target="_blank" rel="noopener">Family photo gallery</a><p class="xmas-note" role="status"></p>';
   download.after(section);
   const save=section.querySelector('button'),note=section.querySelector('p');
+  const visibility=document.createElement('p');visibility.className='xmas-note';visibility.textContent='Saving shares this finished photo in the gallery with anyone who can access the site.';section.append(visibility);
   const sync=()=>{ save.disabled=download.disabled||save.dataset.saving==='yes'; };
   new MutationObserver(sync).observe(download,{attributes:true,attributeFilter:['disabled']});
   sync();
@@ -26,14 +27,12 @@
   const base64=b=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=reject;reader.readAsDataURL(b);});
   save.addEventListener('click',async()=>{
     if(download.disabled||save.dataset.saving==='yes') return;
-    const code=prompt('Enter the family or organizer password to upload this finished photo to the private family gallery. Cancel to keep it on this device only.');
-    if(!code) return;
     save.dataset.saving='yes';sync();note.textContent='Saving photo…';
     try {
       const snapshot=document.createElement('canvas');snapshot.width=preview.width;snapshot.height=preview.height;
       snapshot.getContext('2d').drawImage(preview,0,0);
       const b=await jpeg(snapshot);
-      const res=await fetch('/api/christmas-gallery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'save',code,jpeg:await base64(b)})});
+      const res=await fetch('/api/christmas-gallery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'save',jpeg:await base64(b)})});
       const result=await res.json().catch(()=>({error:'Gallery must be tested on the deployed Netlify website.'}));
       if(!res.ok||result.error) throw Error(result.error||'Upload failed.');
       note.textContent='Saved to the family gallery.';
