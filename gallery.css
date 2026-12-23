@@ -27,3 +27,11 @@
 .xmas-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0}
 .xmas-toolbar .xmas-btn{width:auto}
 [hidden]{display:none!important}
+
+/* In-panel QR card: no dialog or overlay. */
+.xmas-inline-qr{background:#f8f5ed;border:1px solid #dfd7c5;border-radius:14px;padding:14px;text-align:center;min-width:0}
+.xmas-inline-qr[hidden]{display:none!important}
+.xmas-inline-qr h3{font:normal 20px/1.2 Georgia,serif;color:var(--xmas-green);margin:0 0 10px}
+.xmas-inline-qr .xmas-qr{display:block;width:min(100%,260px);aspect-ratio:1;height:auto;margin:0 auto 10px;border:1px solid #ddd;background:#fff;image-rendering:pixelated;border-radius:4px}
+.xmas-inline-qr .xmas-btn{margin-top:10px}
+.xmas-visibility{font-size:12px}

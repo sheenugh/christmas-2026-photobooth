@@ -1,19 +1,21 @@
-CHRISTMAS 2026 — Password-free gallery update
+CHRISTMAS 2026 — Inline QR / no password (version 3)
 
-1. Extract this ZIP outside the repository. Copy all included files and
-   netlify folder into your EXISTING repository root, replacing matching files.
-2. Keep index.html unchanged (gallery.js already loaded after frames.js).
-3. Commit and push. Wait for Netlify redeployment; refresh the live website.
-4. Only SUPABASE_URL and SUPABASE_SECRET_KEY are required. FAMILY_CODE and
-   ADMIN_CODE are no longer read and can be left in Netlify or removed.
-5. Capture a test photo and click Save to gallery & get QR. No password.
-6. Scan the QR (24-hour link), and open Family photo gallery to test listing.
-7. For deletion use Supabase Dashboard > Storage > christmas-photos.
-   Website visitors cannot delete photos.
-IMPORTANT: Once the website is made public, ANY person who can visit the site
-can view, download or upload photos. The private Supabase bucket is accessed
-through the public server function; noindex is NOT an access control.
-Only save photos that people are comfortable sharing this way. Keep the site
-private or disable publishing when the family event is over if privacy matters.
-The API limits requests per IP. A soft cap of 250 photos and 3 MiB each reduces
-the risk of exhausting storage, but does not eliminate abuse or bandwidth use.
+1. Extract and copy these files to the existing project folder, replacing
+   matching files. Do not remove the original camera files or frame assets.
+2. In index.html replace the existing line
+       <script src="gallery.js"></script>
+   with
+       <script src="gallery.js?v=3"></script>
+   Do not add a second gallery script tag. This version marker avoids old cache.
+3. Save, commit, sync changes, and wait for Netlify to finish the latest deploy.
+4. Refresh live website with Ctrl+Shift+R. Capture a photo. Click
+   Save photo & get QR. It should display the QR on the right panel under
+   the save button, not open any password prompt or dialog.
+5. Scan the QR, test the gallery and download. The uploaded image link
+   is valid for 24 hours. Starting a new session hides the previous QR.
+
+The existing SUPABASE_URL and SUPABASE_SECRET_KEY are still required.
+FAMILY_CODE and ADMIN_CODE are not used. The storage bucket remains private.
+Any visitor to a public site can upload and view the gallery. Keep it private
+until ready and only publish photos everyone is comfortable sharing.
+Delete photos from your own Supabase Dashboard > Storage > christmas-photos.
