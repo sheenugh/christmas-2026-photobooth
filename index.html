@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas 2026 | Photobooth</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="brand">
+        <span class="brand-icon">✦</span>
+        <span>CHRISTMAS 2026</span>
+    </div>
+    <button id="fullscreen" class="secondary">⛶ Fullscreen</button>
+</header>
+
+<main>
+    <section class="intro">
+        <p class="eyebrow">THE CHRISTMAS PHOTO STUDIO</p>
+        <h1>Make a little magic.</h1>
+        <p>Capture your favorite Christmas memories.</p>
+    </section>
+
+    <section class="studio">
+
+        <div class="panel controls">
+            <h2>Customize</h2>
+
+            <label for="layout">Photo layout</label>
+            <select id="layout"></select>
+
+            <label for="theme">Christmas frame</label>
+            <select id="theme"></select>
+
+            <label for="filter">Camera filter</label>
+            <select id="filter"></select>
+
+            <label for="timer">Countdown</label>
+            <select id="timer">
+                <option value="3">3 seconds</option>
+                <option value="5" selected>5 seconds</option>
+                <option value="10">10 seconds</option>
+            </select>
+
+            <label for="brightness">Brightness</label>
+            <input type="range" id="brightness"
+                min="70" max="130" value="100">
+
+            <label for="contrast">Contrast</label>
+            <input type="range" id="contrast"
+                min="70" max="130" value="100">
+
+            <label for="saturation">Saturation</label>
+            <input type="range" id="saturation"
+                min="0" max="150" value="100">
+
+            <label class="check">
+                <input type="checkbox" id="mirror" checked>
+                Mirror camera
+            </label>
+        </div>
+
+        <div class="panel camera-panel">
+            <div class="panel-heading">
+                <h2>Camera studio</h2>
+                <span id="counter">0 photos</span>
+            </div>
+
+            <div class="camera">
+                <video id="video" autoplay playsinline muted></video>
+
+                <div id="camera-placeholder">
+                    <span class="camera-icon">📷</span>
+                    <p>Your camera starts here</p>
+                </div>
+
+                <div id="countdown" hidden></div>
+            </div>
+
+            <p id="status" role="status">
+                Enable your camera to get started.
+            </p>
+
+            <div class="actions">
+                <button id="start-camera">Enable camera</button>
+                <button id="switch-camera" class="secondary">
+                    Switch camera
+                </button>
+            </div>
+
+            <button id="capture" class="capture" disabled>
+                Start photo session
+            </button>
+
+            <div class="retake">
+                <select id="shot-select" aria-label="Photo to retake"></select>
+                <button id="retake" class="secondary" disabled>
+                    Retake
+                </button>
+            </div>
+
+            <button id="reset" class="secondary">
+                New session
+            </button>
+        </div>
+
+        <div class="panel preview-panel">
+            <h2>Your masterpiece</h2>
+
+            <div class="preview">
+                <canvas id="frame-preview"></canvas>
+            </div>
+
+            <p id="preview-info">
+                Your personalized photo will appear here.
+            </p>
+
+            <button id="download" disabled>
+                Download photo
+            </button>
+        </div>
+
+    </section>
+</main>
+
+<footer>
+    Christmas 2026 · Made for making memories
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
