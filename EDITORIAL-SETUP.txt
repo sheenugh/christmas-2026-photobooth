@@ -1,0 +1,23 @@
+CHRISTMAS 2026 — Vintage Print Collection (Edition 2)
+
+1. Extract this ZIP.
+2. Copy editorial.js and the assets folder into your current project root.
+   Replace the old editorial.js if present. MERGE assets; keep all previous images.
+3. In index.html, keep these scripts in this order:
+   <script src="script.js"></script>
+   <script src="frames.js"></script>
+   <script src="story.js"></script>
+   <script src="editorial.js?v=2"></script>
+   <script src="gallery.js?v=3"></script>
+   If editorial.js is already included, replace its script tag, do not add a second.
+4. Save, commit, sync changes, wait for Netlify, then Ctrl+F5 on the live site.
+
+Choose Photo size > Story / My Day (9:16) for 1080x1920 export.
+Choose Print style for four standalone borders and three double-strip compositions.
+All original Christmas frames remain under "Use selected Christmas frame".
+Double strips intentionally overlap in the desk and newspaper compositions.
+For 3/4 photos, both prints use the same sequence; for 6, each gets three.
+Single prints work in Original and Story size; the double designs require Story.
+The same exported canvas is used by the existing JPG download, QR and gallery.
+No changes to Supabase, Netlify keys, camera permissions or passwords.
+Rendering tested in a local canvas harness; confirm on your deployed site.
