@@ -1,0 +1,19 @@
+CHRISTMAS 2026 — Story / My Day format
+
+1. Extract this ZIP. Copy story.js, STORY-SETUP.txt and assets folder into
+   the existing photobooth repository. Merge assets, do NOT delete old assets.
+2. In index.html insert this new script after frames.js, before gallery.js:
+   <script src="story.js"></script>
+   Keep the existing gallery.js?v=3 script line.
+3. Save all files, commit and sync changes. Wait for Netlify deployment.
+4. Refresh the live site (Ctrl+Shift+R). The Customize panel now includes
+   Photo size > Original layout / Story / My Day (9:16).
+5. Choose any existing 4 layout and any of the 10 themes. Story output
+   is 1080x1920 pixels. Check download and Save photo & get QR. Both
+   use the same final canvas so gallery and QR share the chosen size.
+6. Change size/format before saving; changing size after saving requires
+   saving the new composition again. Original layout rendering is unchanged.
+
+No additional credentials, packages or settings required. Photo slots use
+the existing camera and filter function. Portrait collage crops photos to
+their slots; use the live camera framing and retake if needed.
